@@ -21,7 +21,8 @@ export function CompanyLogo({
   }, [normalizedLogoUrl]);
 
   const trimmedName = typeof companyName === 'string' ? companyName.trim() : '';
-  const initial = trimmedName ? trimmedName.charAt(0).toUpperCase() : '?';
+  const firstChar = trimmedName ? Array.from(trimmedName)[0] : '';
+  const initial = firstChar ? firstChar.toUpperCase() : '?';
   const altText = trimmedName ? `${trimmedName} logo` : 'Company logo';
   const resolvedSize = VALID_SIZES.has(size) ? size : 'medium';
 

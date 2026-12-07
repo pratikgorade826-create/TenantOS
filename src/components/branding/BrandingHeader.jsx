@@ -15,10 +15,14 @@ export function BrandingHeader({
   className = '',
   children,
 }) {
-  const accentColor =
-    typeof primaryColor === 'string' && primaryColor.trim()
-      ? primaryColor.trim()
-      : DEFAULT_PRIMARY_COLOR;
+  const candidateColor =
+    typeof primaryColor === 'string' ? primaryColor.trim() : '';
+  const isValidColor =
+    Boolean(candidateColor) &&
+    (typeof CSS === 'undefined' ||
+      typeof CSS.supports !== 'function' ||
+      CSS.supports('color', candidateColor));
+  const accentColor = isValidColor ? candidateColor : DEFAULT_PRIMARY_COLOR;
 
   const trimmedName = typeof companyName === 'string' ? companyName.trim() : '';
   const trimmedSubtitle = typeof subtitle === 'string' ? subtitle.trim() : '';
