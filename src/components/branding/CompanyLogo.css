@@ -1,0 +1,19 @@
+.company-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.company-logo__image {
+  display: block;
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.company-logo__text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
