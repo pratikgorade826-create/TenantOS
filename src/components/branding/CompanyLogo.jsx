@@ -1,23 +1,56 @@
+import { useEffect, useState } from 'react';
 import './CompanyLogo.css';
 
+const VALID_SIZES = new Set(['small', 'medium', 'large']);
+
+/**
+ * Displays a tenant's logo image with an accessible circular initial fallback
+ * when the URL is missing or fails to load.
+ */
 export function CompanyLogo({
-  src = '',
-  alt = 'Company logo',
-  name = 'TenantOS',
+  logoUrl = '',
+  companyName = '',
+  size = 'medium',
   className = '',
 }) {
-  const classes = ['company-logo', className].filter(Boolean).join(' ');
+  const normalizedLogoUrl = typeof logoUrl === 'string' ? logoUrl.trim() : '';
+  const [hasImageError, setHasImageError] = useState(false);
+
+  useEffect(() => {
+    setHasImageError(false);
+  }, [normalizedLogoUrl]);
+
+  const trimmedName = typeof companyName === 'string' ? companyName.trim() : '';
+  const initial = trimmedName ? trimmedName.charAt(0).toUpperCase() : '?';
+  const altText = trimmedName ? `${trimmedName} logo` : 'Company logo';
+  const resolvedSize = VALID_SIZES.has(size) ? size : 'medium';
+
+  const classes = ['company-logo', `company-logo--${resolvedSize}`, className]
+    .filter(Boolean)
+    .join(' ');
+
+  const showImage = Boolean(normalizedLogoUrl) && !hasImageError;
 
   return (
     <div className={classes}>
-      {src ? (
-        <img className="company-logo__image" src={src} alt={alt} />
+      {showImage ? (
+        <img
+          className="company-logo__image"
+          src={normalizedLogoUrl}
+          alt={altText}
+          onError={() => setHasImageError(true)}
+        />
       ) : (
-        <span className="company-logo__text">{name}</span>
+        <span
+          className="company-logo__placeholder"
+          role="img"
+          aria-label={altText}
+        >
+          {initial}
+        </span>
       )}
     </div>
   );
 }
 
 export default CompanyLogo;
-
