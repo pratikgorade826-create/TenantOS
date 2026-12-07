@@ -1,28 +1,55 @@
 import CompanyLogo from './CompanyLogo';
 import './BrandingHeader.css';
 
+const DEFAULT_PRIMARY_COLOR = '#2563eb';
+
+/**
+ * Clean SaaS-style header displaying a tenant's logo, name, subtitle, and
+ * primary brand accent color.
+ */
 export function BrandingHeader({
-  brandName = 'TenantOS',
-  title = '',
+  companyName = 'TenantOS',
+  logoUrl = '',
+  primaryColor = DEFAULT_PRIMARY_COLOR,
   subtitle = '',
-  logoSrc = '',
-  logoAlt = 'Company logo',
   className = '',
   children,
 }) {
+  const accentColor =
+    typeof primaryColor === 'string' && primaryColor.trim()
+      ? primaryColor.trim()
+      : DEFAULT_PRIMARY_COLOR;
+
+  const trimmedName = typeof companyName === 'string' ? companyName.trim() : '';
+  const trimmedSubtitle = typeof subtitle === 'string' ? subtitle.trim() : '';
+
   const classes = ['branding-header', className].filter(Boolean).join(' ');
 
+  const headerStyle = {
+    '--branding-primary-color': accentColor,
+    '--company-logo-bg': accentColor,
+  };
+
   return (
-    <header className={classes}>
+    <header className={classes} style={headerStyle}>
       <div className="branding-header__brand">
-        <CompanyLogo src={logoSrc} alt={logoAlt} name={brandName} />
-        {(title || subtitle) && (
+        <CompanyLogo
+          logoUrl={logoUrl}
+          companyName={trimmedName}
+          size="medium"
+        />
+        {(trimmedName || trimmedSubtitle) && (
           <div className="branding-header__text">
-            {title && <h1 className="branding-header__title">{title}</h1>}
-            {subtitle && <p className="branding-header__subtitle">{subtitle}</p>}
+            {trimmedName && (
+              <h1 className="branding-header__title">{trimmedName}</h1>
+            )}
+            {trimmedSubtitle && (
+              <p className="branding-header__subtitle">{trimmedSubtitle}</p>
+            )}
           </div>
         )}
       </div>
+
       {children && <div className="branding-header__actions">{children}</div>}
     </header>
   );
