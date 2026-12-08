@@ -29,6 +29,9 @@ Available scripts:
     ├── index.css
     ├── main.jsx
     └── components/
+        ├── auth/
+        │   ├── LoginForm.css
+        │   └── LoginForm.jsx
         └── branding/
             ├── BrandingHeader.css
             ├── BrandingHeader.jsx
@@ -85,3 +88,15 @@ function App() {
 
 export default App;
 ```
+
+### `LoginForm`
+
+Reusable controlled login form input section with Company Subdomain, Email, and Password fields and a Login submit button (UI and state handling only, without validation or API calls).
+
+**Props**
+- `initialValues` (`{ subdomain?: string, email?: string, password?: string }`, default `{}`) — Initial controlled field values.
+- `onSubmit` (`(values) => void`) — Optional callback receiving `{ subdomain, email, password }` on submit.
+- `submitLabel` (`string`, default `"Login"`) — Label for the submit button.
+- `subdomainSuffix` (`string`, default `".tenantos.app"`) — Optional domain suffix shown beside the subdomain input (pass `""` to hide).
+- `idPrefix` (`string`, default `""`) — Optional prefix for input `id` attributes (falls back to React `useId()`).
+- `className` (`string`, default `""`) — Optional extra CSS class name.
