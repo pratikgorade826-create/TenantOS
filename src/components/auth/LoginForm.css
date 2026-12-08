@@ -1,6 +1,7 @@
 .login-form {
   --login-primary-color: #2563eb;
   --login-primary-hover: #1d4ed8;
+  --login-error-color: #dc2626;
 
   width: 100%;
   max-width: 420px;
@@ -49,6 +50,15 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+.login-form__input-group--error {
+  border-color: var(--login-error-color);
+}
+
+.login-form__input-group--error:focus-within {
+  border-color: var(--login-error-color);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
 .login-form__input {
   flex: 1 1 auto;
   min-width: 0;
@@ -79,6 +89,13 @@
   user-select: none;
 }
 
+.login-form__error {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--login-error-color);
+}
+
 .login-form__submit {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -91,20 +108,26 @@
   font-weight: 600;
   line-height: 1.4;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
 }
 
-.login-form__submit:hover {
+.login-form__submit:hover:not(:disabled) {
   background-color: var(--login-primary-hover);
 }
 
-.login-form__submit:active {
+.login-form__submit:active:not(:disabled) {
   transform: translateY(1px);
 }
 
 .login-form__submit:focus-visible {
   outline: 2px solid var(--login-primary-color);
   outline-offset: 2px;
+}
+
+.login-form__submit:disabled {
+  background-color: #94a3b8;
+  opacity: 0.75;
+  cursor: not-allowed;
 }
 
 @media (max-width: 480px) {
@@ -124,4 +147,3 @@
     font-size: 0.8125rem;
   }
 }
-
