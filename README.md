@@ -91,7 +91,13 @@ export default App;
 
 ### `LoginForm`
 
-Reusable controlled login form input section with Company Subdomain, Email, and Password fields and a Login submit button (UI and state handling only, without validation or API calls).
+Reusable controlled login form with Company Subdomain, Email, and Password fields and client-side validation (no API integration or authentication calls yet).
+
+**Validation Rules**
+- `subdomain`: required.
+- `email`: required and must be a valid email format.
+- `password`: required and at least `8` characters.
+- Displays inline errors below invalid fields, clears errors as the user types, and disables the `Login` button until the form is valid.
 
 **Props**
 - `initialValues` (`{ subdomain?: string, email?: string, password?: string }`, default `{}`) — Initial controlled field values.
