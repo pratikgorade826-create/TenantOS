@@ -1,5 +1,5 @@
 const resolveSubdomain = (hostname) => {
-    if (!hostname) return null;
+    if (!hostname || typeof hostname !== 'string') return null;
 
     // Strip port if present (e.g., company-a.localhost:5000 -> company-a.localhost)
     const cleanHost = hostname.split(':')[0].trim().toLowerCase();

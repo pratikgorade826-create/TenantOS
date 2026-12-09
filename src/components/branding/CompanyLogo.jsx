@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import './CompanyLogo.css';
 
 const VALID_SIZES = new Set(['small', 'medium', 'large']);
@@ -14,11 +14,9 @@ export function CompanyLogo({
   className = '',
 }) {
   const normalizedLogoUrl = typeof logoUrl === 'string' ? logoUrl.trim() : '';
-  const [hasImageError, setHasImageError] = useState(false);
-
-  useEffect(() => {
-    setHasImageError(false);
-  }, [normalizedLogoUrl]);
+  const [failedLogoUrl, setFailedLogoUrl] = useState('');
+  const hasImageError =
+    Boolean(normalizedLogoUrl) && failedLogoUrl === normalizedLogoUrl;
 
   const trimmedName = typeof companyName === 'string' ? companyName.trim() : '';
   const firstChar = trimmedName ? Array.from(trimmedName)[0] : '';
@@ -39,7 +37,7 @@ export function CompanyLogo({
           className="company-logo__image"
           src={normalizedLogoUrl}
           alt={altText}
-          onError={() => setHasImageError(true)}
+          onError={() => setFailedLogoUrl(normalizedLogoUrl)}
         />
       ) : (
         <span

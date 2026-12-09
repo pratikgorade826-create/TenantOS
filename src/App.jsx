@@ -1,4 +1,5 @@
 import BrandingHeader from './components/branding/BrandingHeader';
+import LoginForm from './components/auth/LoginForm';
 
 function App() {
   return (
@@ -9,9 +10,11 @@ function App() {
         primaryColor="#0f766e"
         subtitle="Multi-Tenant Operations Portal"
       />
+      <main className="app__main">
+        <LoginForm />
+      </main>
     </div>
   );
 }
 
 export default App;
-
